@@ -1,0 +1,11 @@
+order_id,customer_id,order_date,order_hour,city,city_tier,cuisine_category,membership_level,payment_mode,weather,items_count,order_value_inr,delivery_distance_km,promised_eta_min,actual_delivery_min,restaurant_rating,customer_age,customer_tenure_days,orders_last_90d,avg_order_value_inr,refund_requested,is_high_value_order,refund_risk_probability,is_high_risk
+ORD001627,C0878,2026-03-16,22,Mumbai,Metro,Biryani,Silver,UPI,Clear,4,864,3,33,57,3.3999999999999999,29,654,4,766,0,True,0.28398504853248596,1
+ORD001259,C0788,2026-06-17,14,Jaipur,Tier-2,North Indian,Gold,UPI,Clear,4,276,6.5,44,55,4.0999999999999996,21,633,21,337,0,False,0.032168935984373093,0
+ORD003630,C0361,2026-02-27,23,Delhi,Metro,Fast Food,Gold,UPI,Clear,3,241,3.3999999999999999,25,25,4.0999999999999996,35,555,15,290,0,False,0.029914101585745811,0
+ORD000902,C0754,2026-01-09,12,Chennai,Metro,South Indian,Gold,Card,Clear,3,161,4.7000000000000002,41,43,3.8999999999999999,49,737,12,261,0,False,0.043380241841077805,0
+ORD002867,C0724,2026-01-15,23,Lucknow,Tier-2,Biryani,Silver,Card,Clear,3,250,1.7,31,43,4.5999999999999996,56,636,7,322,0,False,0.045380305498838425,0
+ORD003968,C0647,2026-04-06,20,Mumbai,Metro,Fast Food,Gold,UPI,Clear,3,288,4.9000000000000004,40,61,4.0999999999999996,55,673,14,223,0,False,0.10241038352251053,0
+ORD001940,C0792,2026-02-27,20,Bengaluru,Metro,Biryani,Gold,UPI,Clear,1,443,1,22,33,3.5,23,692,13,310,0,False,0.085965655744075775,0
+ORD002320,C0036,2026-03-20,19,Chennai,Metro,Biryani,Silver,UPI,Clear,2,213,2.5,34,48,2.5,41,573,9,185,0,False,0.15230244398117065,0
+ORD001336,C0269,2026-03-03,18,Chennai,Metro,Biryani,Silver,Card,Clear,4,813,2.5,33,27,4.2000000000000002,28,522,5,716,0,True,0.03432077169418335,0
+ORD001889,C0318,2026-03-31,20,Hyderabad,Metro,Biryani,Gold,UPI,Clear,2,360,4.5,39,57,4.0999999999999996,37,885,18,236,0,False,0.056053120642900467,0
