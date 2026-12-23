@@ -108,3 +108,65 @@ In a production machine-learning pipeline, these statistics would normally be le
 Feature scaling is deferred to Part B, where it will be fitted using the training split to avoid data leakage.
 
 The planned clustering analysis in Part B uses the complete dataset as an assignment-level simplification.
+
+## 6. Feature Engineering Decisions
+
+### 6.1 Temporal Features
+
+Three temporal features were derived from `order_date`:
+
+- `order_month`: Month of the order.
+- `order_dayofweek`: Day of the week, where Monday = 0 and Sunday = 6.
+- `is_weekend`: Binary indicator equal to 1 for Saturday and Sunday, and 0 otherwise.
+
+### 6.2 Derived Numerical Features
+
+The following features were constructed:
+
+- `delay_min = actual_delivery_min - promised_eta_min`
+- `delay_ratio = delay_min / promised_eta_min`
+- `value_per_item = order_value_inr / items_count`
+
+Positive delivery delays indicate deliveries completed after the promised estimated arrival time. Input denominators were validated to prevent division by zero.
+
+### 6.3 Distance Binning
+
+Delivery distances were grouped using `pd.cut()` with `include_lowest=True`:
+
+- Very Short: 0–2 km
+- Short: Greater than 2 km to 5 km
+- Medium: Greater than 5 km to 8 km
+- Long: Greater than 8 km, extending beyond the maximum observed distance.
+
+The upper boundary was dynamically adjusted to ensure that all valid delivery distances were assigned to a category.
+
+### 6.4 Membership Level Encoding
+
+Membership levels were mapped according to their natural ordinal hierarchy:
+
+- Basic = 0
+- Silver = 1
+- Gold = 2
+
+Alphabetical encoding would incorrectly assign Basic = 0, Gold = 1, and Silver = 2, which would fail to preserve the actual membership hierarchy.
+
+### 6.5 One-Hot Encoding
+
+The following categorical variables were one-hot encoded:
+
+- `city_tier`
+- `cuisine_category`
+- `payment_mode`
+- `weather`
+
+The original `city_tier` was retained for group-level fairness analysis in Part B.
+
+### 6.6 Data Integrity and Leakage Prevention
+
+The pipeline retains `customer_id`, `order_id`, and `refund_requested` when available.
+
+The target variable `refund_requested` is optional to support future inference.
+
+No scaling was applied during feature engineering. Scaling will be fitted using the training split in Part B to reduce the risk of data leakage.
+
+The final engineered dataset was saved as `data/processed/orders_features.csv`.
