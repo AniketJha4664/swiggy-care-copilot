@@ -7,7 +7,7 @@ from src.rag import retrieve
 SYSTEM_PROMPT_PATH = Path("prompts/system_prompt.md")
 
 # Chosen from evidence on the 12 in-scope vs 3 out-of-scope queries (see docs/rag_report.md)
-MIN_SCORE = 0.35
+MIN_SCORE = 0.20
 
 
 def _load_static_sections() -> dict[str, str]:
