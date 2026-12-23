@@ -1,0 +1,17 @@
+{
+  "best_baseline": "Logistic Regression",
+  "champion": "XGBoost",
+  "risk_threshold": 0.2,
+  "rf_best_params": {
+    "max_depth": 8,
+    "min_samples_leaf": 5
+  },
+  "xgb_best_params": {
+    "subsample": 1.0,
+    "n_estimators": 200,
+    "max_depth": 3,
+    "learning_rate": 0.03
+  },
+  "rf_cv_auc": 0.7610827730354875,
+  "xgb_cv_auc": 0.7657808085066147
+}
